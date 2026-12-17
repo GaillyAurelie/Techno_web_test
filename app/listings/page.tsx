@@ -1,16 +1,16 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { deletePost, getPosts } from "@/lib/blog";
+import { deleteAnnonce, getAnnonces } from "@/lib/listing";
 import { connection } from "next/server";
 
 export const instant = false;
 
-async function PostsList() {
+async function AnnoncesList() {
   await connection();
-  let posts: Awaited<ReturnType<typeof getPosts>>;
+  let annonces: Awaited<ReturnType<typeof getAnnonces>>;
 
   try {
-    posts = await getPosts();
+    annonces = await getAnnonces();
   } catch (error) {
     console.error("Failed to fetch tasks:", error);
 
@@ -21,21 +21,30 @@ async function PostsList() {
     );
   }
 
-  if (posts.length === 0) {
-    return <p>Aucun article pour le moment.</p>;
+  if (annonces.length === 0) {
+    return <p>Aucune annonce pour le moment.</p>;
   }
 
   return (
     <ul className="list-disc list-inside space-y-2">
-      {posts.map((post) => (
-        <li key={post.id}>
-          <Link href={`/my-blog/${post.id}`} className="underline font-medium">
-            {post.title}
+      {annonces.map((annonce) => (
+        <li key={annonce.id}>
+          <Link
+            href={`/listings/${annonce.id}`}
+            className="underline font-medium"
+          >
+            {annonce.title}
           </Link>
-          <Link href={`/my-blog/edit/${post.id}`} className="ml-3 underline">
+          <Link
+            href={`/listings/edit/${annonce.id}`}
+            className="ml-3 underline"
+          >
             Modifier
           </Link>
-          <form action={deletePost.bind(null, post.id)} className="inline ml-3">
+          <form
+            action={deleteAnnonce.bind(null, annonce.id)}
+            className="inline ml-3"
+          >
             <button type="submit">Supprimer</button>
           </form>
         </li>
@@ -44,21 +53,21 @@ async function PostsList() {
   );
 }
 
-export default function BlogPage() {
+export default function ListingPage() {
   return (
     <section className="space-y-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl text-purple-600">Blog</h1>
+        <h1 className="text-2xl text-purple-600">Listing</h1>
         <Link
-          href="/my-blog/new"
+          href="/listings/new"
           className="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700"
         >
-          Nouvel article
+          Nouvelle annonce
         </Link>
       </div>
 
-      <Suspense fallback={<p>Chargement des articles...</p>}>
-        <PostsList />
+      <Suspense fallback={<p>Chargement des annonces...</p>}>
+        <AnnoncesList />
       </Suspense>
     </section>
   );

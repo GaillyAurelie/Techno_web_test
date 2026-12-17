@@ -1,21 +1,23 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getPost } from "@/lib/blog";
+import { getAnnonce } from "@/lib/listing";
 import { connection } from "next/server";
 
 export const instant = false;
 
-type BlogPostPageProps = {
+type ListingsAnnoncePageProps = {
   params: Promise<{ id: string }>;
 };
 
-export default async function BlogPostPage(props: BlogPostPageProps) {
+export default async function ListingsAnnoncePage(
+  props: ListingsAnnoncePageProps,
+) {
   const { id } = await props.params;
   await connection();
-  let post: Awaited<ReturnType<typeof getPost>>;
+  let annonce: Awaited<ReturnType<typeof getAnnonce>>;
 
   try {
-    post = await getPost(id);
+    annonce = await getAnnonce(id);
   } catch (error) {
     console.error("Failed to fetch tasks:", error);
 
@@ -25,21 +27,21 @@ export default async function BlogPostPage(props: BlogPostPageProps) {
       </p>
     );
   }
-  if (!post) {
+  if (!annonce) {
     notFound();
   }
 
   return (
     <article className="space-y-4">
-      <h1 className="text-2xl text-purple-600">{post.title}</h1>
-      <p className="whitespace-pre-wrap">{post.content}</p>
+      <h1 className="text-2xl text-purple-600">{annonce.title}</h1>
+      <p className="whitespace-pre-wrap">{annonce.description}</p>
 
       <div className="flex gap-4">
-        <Link href={`/my-blog/edit/${post.id}`} className="underline">
+        <Link href={`/listings/edit/${annonce.id}`} className="underline">
           Modifier
         </Link>
-        <Link href="/my-blog" className="underline">
-          Retour aux articles
+        <Link href="/listings" className="underline">
+          Retour aux annonces
         </Link>
       </div>
     </article>

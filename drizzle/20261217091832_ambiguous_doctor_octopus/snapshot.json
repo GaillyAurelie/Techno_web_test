@@ -2,11 +2,30 @@
   "type": "base",
   "version": "9",
   "dialect": "postgres",
-  "id": "05b867cc-d975-4883-a8e4-65d0699a5442",
+  "id": "395149c4-2e65-4f02-b8e3-82d857cfe4bf",
   "prevIds": [
     "00000000-0000-0000-0000-000000000000"
   ],
   "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "annonces"
+      ],
+      "writes": [
+        "s|tbl|public.annonces",
+        "n|tbl|public.annonces",
+        "e|tbl|public.annonces",
+        "n|rel|public.annonces",
+        "n|type|public.annonces",
+        "n|rel|public.annonces_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
     {
       "statementType": "create_table",
       "statementTarget": [
@@ -25,28 +44,15 @@
       "reads": [
         "n|sch|public"
       ]
-    },
-    {
-      "statementType": "create_table",
-      "statementTarget": [
-        "table",
-        "public",
-        "tasks"
-      ],
-      "writes": [
-        "s|tbl|public.tasks",
-        "n|tbl|public.tasks",
-        "e|tbl|public.tasks",
-        "n|rel|public.tasks",
-        "n|type|public.tasks",
-        "n|rel|public.tasks_pkey"
-      ],
-      "reads": [
-        "n|sch|public"
-      ]
     }
   ],
   "ddl": [
+    {
+      "schema": "public",
+      "name": "annonces",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
     {
       "schema": "public",
       "name": "articles",
@@ -55,9 +61,68 @@
     },
     {
       "schema": "public",
-      "name": "tasks",
-      "isRlsEnabled": false,
-      "entityType": "tables"
+      "table": "annonces",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "annonces",
+      "name": "title",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "annonces",
+      "name": "description",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "annonces",
+      "name": "price",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "annonces",
+      "name": "date",
+      "type": "timestamp",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
     },
     {
       "schema": "public",
@@ -100,47 +165,8 @@
     },
     {
       "schema": "public",
-      "table": "tasks",
-      "name": "id",
-      "type": "uuid",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "gen_random_uuid()",
-      "generated": null,
-      "identity": null,
-      "entityType": "columns"
-    },
-    {
-      "schema": "public",
-      "table": "tasks",
-      "name": "title",
-      "type": "text",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "entityType": "columns"
-    },
-    {
-      "schema": "public",
-      "table": "tasks",
-      "name": "done",
-      "type": "boolean",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "false",
-      "generated": null,
-      "identity": null,
-      "entityType": "columns"
-    },
-    {
-      "schema": "public",
-      "table": "articles",
-      "name": "articles_pkey",
+      "table": "annonces",
+      "name": "annonces_pkey",
       "columns": [
         "id"
       ],
@@ -149,8 +175,8 @@
     },
     {
       "schema": "public",
-      "table": "tasks",
-      "name": "tasks_pkey",
+      "table": "articles",
+      "name": "articles_pkey",
       "columns": [
         "id"
       ],

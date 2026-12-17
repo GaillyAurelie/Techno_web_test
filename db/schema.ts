@@ -1,7 +1,11 @@
-import { boolean, pgTable, text, uuid } from 'drizzle-orm/pg-core'
+import { timestamp } from 'drizzle-orm/cockroach-core'
+import { integer, pgTable, text, uuid } from 'drizzle-orm/pg-core'
 
-export const articlesTable = pgTable('articles',{
+
+export const annonceTable = pgTable('annonces',{
   id: uuid().defaultRandom().primaryKey(),
   title: text().notNull(),
-  content: text().notNull(),
-})
+  description: text().notNull(),
+  price: integer().notNull(),
+  date: timestamp({mode: "string"}).notNull(),
+}) 
